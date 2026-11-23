@@ -5,7 +5,7 @@ En C++, lorsqu’on veut transmettre un tableau à une fonction, il faut savoir 
 
 ## Exemple 1
 
-On peut vouloir se faire une fonction qu'on réutilisera très souvent: L'affichage d'un tableau. Pour passer un tableau en paramètre à une fonction, on peut s'y prendre de 2 façons: La première c'est de prendre un tableau de taille variable ainsi que la variable qui contient sa taille. Cette méthode s'adapte à toutes les tailles de tableau, mais il faut connaître et donc fournir la taille du tableau en paramètres.
+On peut vouloir se faire une fonction qu'on réutilisera très souvent: L'affichage d'un tableau. Pour passer un tableau en paramètre à une fonction on déclare comme paramètre un tableau de taille variable (crochets vides) ainsi que la variable qui contient sa taille. Cette méthode s'adapte à **toutes les tailles de tableau**, mais il faut connaître et donc fournir la taille du tableau en paramètres.
 
 
 ```cpp
@@ -28,7 +28,7 @@ int main(){
 }
 ```
 
-La deuxième, c'est de prendre le tableau au complet en paramètres. La fonction ne s'adaptera alors pas à des tailles différentes, mais on peut calculer la taille dans la fonction plutôt que avant.
+Il est possible de déclarer une fonction dont la taille du tableau qu'il accepte est toujours fixe, mais ça n'est pas la méthode préconisée pour que la fonction s'adapte bien à plusieurs tableaux de tailles différentes. Par exemple:
 
 ```cpp
 #include <iostream>
@@ -51,6 +51,7 @@ int main(){
     return 0;
 }
 ```
+On préconisera la première méthode dans le cadre du cours.
 
 ## Exemple 2
 
@@ -82,15 +83,7 @@ int main(){
 
 Dans cet exercice, on veux parcourir un tableau de prix d'articles de magasin et augmenter tous les prix de x %. On déclarera le tableau dans la fonction exercice2() et on appellera la fonction modifierPrix pour effectuer le travail. La fonction doit être fonctionnelle pour les augmentations et les réductions de prix.
 
-Solution:
 
-```cpp
-void modifierPrix(float tableau[], int taille, int pourcentage) {
-	for (int i = 0; i < taille; i++) {
-		tableau[i] = tableau[i] * (1 + pourcentage / 100.0);
-	}
-}
-```
 
 ----------------------------
 
